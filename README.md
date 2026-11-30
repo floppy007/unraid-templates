@@ -24,10 +24,10 @@ Werte aus den Templates. Die Spalte „Standard“ zeigt den Wert auf dem Host. 
 | Typ | Container | Standard | Beschreibung |
 |---|---|---|---|
 | Port (tcp) | `80` | `8080` | Weboberfläche |
-| Pfad (rw) | `/var/www/html/data` | `/mnt/data/appdata/taskflow` | Konfiguration und Daten |
-| Variable | `TASKFLOW_ADMIN_USER` | `admin` | Admin-Benutzername (nur beim ersten Start) |
-| Variable | `TASKFLOW_ADMIN_PASS` | `admin` | Admin-Passwort (nur beim ersten Start) |
-| Variable | `TASKFLOW_ADMIN_NAME` | `Administrator` | Anzeigename des Admins (nur beim ersten Start) |
+| Pfad (rw) | `/var/www/html/data` | `/mnt/user/appdata/taskflow` | Konfiguration und Daten |
+| Variable | `TASKFLOW_ADMIN_USER` | `admin` | Admin-Benutzername (wird beim ersten Start angelegt) |
+| Variable | `TASKFLOW_ADMIN_PASS` | `admin` | Admin-Passwort, **unbedingt ändern**. Leer bedeutet ebenfalls `admin`. Wird bei jedem Containerstart gesetzt und überschreibt ein in der Oberfläche geändertes Passwort |
+| Variable | `TASKFLOW_ADMIN_NAME` | `Administrator` | Anzeigename des Admins (bei jedem Start gesetzt) |
 | Variable | `TZ` | `Europe/Berlin` | Zeitzone |
 
 **WebDash**
@@ -35,7 +35,7 @@ Werte aus den Templates. Die Spalte „Standard“ zeigt den Wert auf dem Host. 
 | Typ | Container | Standard | Beschreibung |
 |---|---|---|---|
 | Port (tcp) | `80` | `8080` | Weboberfläche |
-| Pfad | `/var/www/html/.dashboard` | `/mnt/data/appdata/webdash` | Konfiguration und Daten |
+| Pfad (rw) | `/var/www/html/.dashboard` | `/mnt/user/appdata/webdash` | Konfiguration und Daten |
 | Pfad | `/var/run/docker.sock` | `/var/run/docker.sock` | Docker-Socket für die Container-Erkennung |
 | Variable | `WEBDASH_DOCKER_MODE` | `true` | Docker-Container-Erkennung an/aus |
 | Variable | `WEBDASH_HOST_IP` | leer (automatisch) | Host-IP für Container-Links |
@@ -94,10 +94,10 @@ Values taken from the templates. The "Default" column shows the host value. All 
 | Type | Container | Default | Description |
 |---|---|---|---|
 | Port (tcp) | `80` | `8080` | Web interface |
-| Path (rw) | `/var/www/html/data` | `/mnt/data/appdata/taskflow` | Config and data |
-| Variable | `TASKFLOW_ADMIN_USER` | `admin` | Admin username (first start only) |
-| Variable | `TASKFLOW_ADMIN_PASS` | `admin` | Admin password (first start only) |
-| Variable | `TASKFLOW_ADMIN_NAME` | `Administrator` | Admin display name (first start only) |
+| Path (rw) | `/var/www/html/data` | `/mnt/user/appdata/taskflow` | Config and data |
+| Variable | `TASKFLOW_ADMIN_USER` | `admin` | Admin username (created on first start) |
+| Variable | `TASKFLOW_ADMIN_PASS` | `admin` | Admin password, **change it**. An empty value also means `admin`. Applied on every container start and overrides a password changed in the web UI |
+| Variable | `TASKFLOW_ADMIN_NAME` | `Administrator` | Admin display name (applied on every start) |
 | Variable | `TZ` | `Europe/Berlin` | Timezone |
 
 **WebDash**
@@ -105,7 +105,7 @@ Values taken from the templates. The "Default" column shows the host value. All 
 | Type | Container | Default | Description |
 |---|---|---|---|
 | Port (tcp) | `80` | `8080` | Web interface |
-| Path | `/var/www/html/.dashboard` | `/mnt/data/appdata/webdash` | Config and data |
+| Path (rw) | `/var/www/html/.dashboard` | `/mnt/user/appdata/webdash` | Config and data |
 | Path | `/var/run/docker.sock` | `/var/run/docker.sock` | Docker socket for container discovery |
 | Variable | `WEBDASH_DOCKER_MODE` | `true` | Turns Docker container discovery on or off |
 | Variable | `WEBDASH_HOST_IP` | empty (auto-detect) | Host IP used in container links |
