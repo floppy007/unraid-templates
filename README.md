@@ -1,8 +1,6 @@
 # Unraid Templates
 
-> **[Deutsch](#deutsch)** | **[English](#english)**
-
----
+> [Deutsch](#deutsch) | [English](#english)
 
 <a id="deutsch"></a>
 
@@ -15,11 +13,11 @@ Unraid Docker-Templates für meine Self-Hosted Apps.
 | App | Beschreibung | Docker Hub |
 |---|---|---|
 | [TaskFlow](apps/taskflow.xml) | Projekt- & Aufgabenverwaltung (Kanban, Drag & Drop, LDAP) | [floppy001/taskflow](https://hub.docker.com/r/floppy001/taskflow) |
-| [WebDash](apps/webdash.xml) | Leichtgewichtiges Server-Dashboard mit Docker-Erkennung | [floppy001/webdash](https://hub.docker.com/r/floppy001/webdash) |
+| [WebDash](apps/webdash.xml) | Schlankes Server-Dashboard mit Docker-Erkennung | [floppy001/webdash](https://hub.docker.com/r/floppy001/webdash) |
 
 ### Installation
 
-**Option 1: Template Repository hinzufügen**
+#### Variante 1: Template-Repository hinzufügen
 
 1. Unraid WebUI → **Docker** → **Template Repositories**
 2. URL einfügen:
@@ -29,7 +27,7 @@ Unraid Docker-Templates für meine Self-Hosted Apps.
 3. **Save** klicken
 4. Unter **Add Container** die gewünschte App auswählen
 
-**Option 2: Einzelnes Template manuell installieren**
+#### Variante 2: Einzelnes Template manuell installieren
 
 ```bash
 # TaskFlow
@@ -41,15 +39,13 @@ curl -Lo /boot/config/plugins/dockerMan/templates-user/my-webdash.xml https://ra
 
 Danach unter **Docker** → **Add Container** die App auswählen.
 
----
-
 <a id="english"></a>
 
 ## English
 
 Unraid Docker templates for my self-hosted apps.
 
-### Available Apps
+### Available apps
 
 | App | Description | Docker Hub |
 |---|---|---|
@@ -58,7 +54,7 @@ Unraid Docker templates for my self-hosted apps.
 
 ### Installation
 
-**Option 1: Add Template Repository**
+#### Option 1: Add the template repository
 
 1. Unraid WebUI → **Docker** → **Template Repositories**
 2. Add URL:
@@ -66,9 +62,9 @@ Unraid Docker templates for my self-hosted apps.
    https://github.com/floppy007/unraid-templates
    ```
 3. Click **Save**
-4. Go to **Add Container** and select the desired app
+4. Go to **Add Container** and select the app you want
 
-**Option 2: Install Single Template Manually**
+#### Option 2: Install a single template manually
 
 ```bash
 # TaskFlow
